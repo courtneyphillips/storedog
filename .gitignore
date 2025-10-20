@@ -55,5 +55,6 @@ yarn-debug.log*
 
 
 .gradle/
+Gemfile.lock
 
 settings.json

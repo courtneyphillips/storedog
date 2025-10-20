@@ -332,6 +332,8 @@ GEM
     nio4r (2.5.8)
     nokogiri (1.13.3-aarch64-linux)
       racc (~> 1.4)
+    nokogiri (1.13.3-aarch64-linux)
+      racc (~> 1.4)
     nokogiri (1.13.3-x86_64-linux)
       racc (~> 1.4)
     octokit (4.22.0)
@@ -679,6 +681,7 @@ GEM
     zeitwerk (2.5.3)
 
 PLATFORMS
+  aarch64-linux
   aarch64-linux
   x86_64-linux
 
