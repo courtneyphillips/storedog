@@ -58,3 +58,5 @@ yarn-debug.log*
 Gemfile.lock
 
 settings.json
+
+docker-compose.dev.frontend-prod.yml
