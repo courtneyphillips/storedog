@@ -73,8 +73,7 @@ def status():
             logger.info(f"Discounts available: {len(discounts)}")
 
             # Limit the number of discounts returned for performance
-            # BUG: flask_request.args.get() returns a string, not an integer!
-            limit = flask_request.args.get("limit", 10)
+            limit = int(flask_request.args.get("limit", 10))
             discounts = discounts[:limit]
 
             influencer_count = 0
