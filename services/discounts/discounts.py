@@ -72,6 +72,11 @@ def status():
             discounts = Discount.query.all()
             logger.info(f"Discounts available: {len(discounts)}")
 
+            # Limit the number of discounts returned for performance
+            # BUG: flask_request.args.get() returns a string, not an integer!
+            limit = flask_request.args.get("limit", 10)
+            discounts = discounts[:limit]
+
             influencer_count = 0
             for discount in discounts:
                 if discount.discount_type.influencer:
@@ -81,8 +86,12 @@ def status():
 
             return jsonify([b.serialize() for b in discounts])
 
-        except:
-            logger.error("An error occurred while getting discounts.")
+        except Exception as e:
+            logger.error("An error occurred while getting discounts.", exc_info=True)
+            # Explicitly set error info on the current span for APM visibility
+            span = tracer.current_span()
+            if span:
+                span.set_exc_info(*sys.exc_info())
             err = jsonify({'error': 'Internal Server Error'})
             err.status_code = 500
             return err
@@ -106,8 +115,12 @@ def status():
 
             return jsonify([b.serialize() for b in discounts])
 
-        except:
-            logger.error("An error occurred while creating a new discount.")
+        except Exception as e:
+            logger.error("An error occurred while creating a new discount.", exc_info=True)
+            # Explicitly set error info on the current span for APM visibility
+            span = tracer.current_span()
+            if span:
+                span.set_exc_info(*sys.exc_info())
             err = jsonify({'error': 'Internal Server Error'})
             err.status_code = 500
             return err
